@@ -83,11 +83,11 @@ fail_count=0
       -H "Content-Type: application/json" \
       --data '{"proxied":true}')
 
-    # 打印 response 用来调试
+    # 印出response
     echo "Response: $response"
 
     if echo "$response" | grep -q '"success":true'; then
-      echo "✅ 成功开启橘云：$name"
+      echo "✅ 成功開啟proxy：$name"
       echo "$zone_name,$type,$name,$content,$ttl,true" >> success.csv
       ((success_count++))
     else
